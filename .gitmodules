@@ -1,0 +1,8 @@
+[submodule "dsp-raju-sekar"]
+	path = dsp-raju-sekar
+	url = git@github.com:Sraju03/dsp-raju-sekar.git
+	branch = main
+[submodule "dsp-shiva-shivarla"]
+	path = dsp-shiva-shivarla
+	url = git@github.com:shivashivarla/dsp-shiva-shivarla.git
+	branch = main
