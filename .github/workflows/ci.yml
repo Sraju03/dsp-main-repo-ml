@@ -1,0 +1,72 @@
+name: PR Checks
+
+on:
+  pull_request:
+    branches:
+      - main
+    types:
+      - opened
+      - synchronize
+      - reopened
+      - ready_for_review
+      - assigned
+      - unassigned
+
+permissions:
+  contents: read
+
+jobs:
+  assign-review:
+    name: assign-review
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check PR assignment
+        env:
+          ASSIGNEES: ${{ toJson(github.event.pull_request.assignees) }}
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          import sys
+
+          assignees = json.loads(os.environ["ASSIGNEES"])
+
+          if not assignees:
+              print("No teammate assigned to this PR.")
+              sys.exit(1)
+
+          print("Assigned to:", ", ".join(
+              person["login"] for person in assignees
+          ))
+          PY
+
+  validate:
+    name: validate
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.14
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.14"
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+          cache-dependency-glob: uv.lock
+
+      - name: Verify Python version
+        run: |
+          python --version
+          uv --version
+
+      - name: Install dependencies
+        run: uv sync --locked
+
+      - name: Run tests
+        run: uv run pytest -v
