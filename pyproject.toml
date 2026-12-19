@@ -12,3 +12,17 @@ dependencies = [
     "streamlit>=1.68.0",
     "uvicorn[standard]>=0.56.0",
 ]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+norecursedirs = [
+    "airflow/logs",
+    ".venv",
+    "__pycache__",
+    ".git",
+]
