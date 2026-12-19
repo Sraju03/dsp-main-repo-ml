@@ -19,10 +19,14 @@ dev = [
 ]
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
+testpaths = ["."]
+python_files = ["test_*.py", "*_test.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
 norecursedirs = [
     "airflow/logs",
     ".venv",
     "__pycache__",
     ".git",
 ]
+
