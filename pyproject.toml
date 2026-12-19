@@ -17,7 +17,6 @@ dependencies = [
 dev = [
     "pytest>=9.2.0",
 ]
-<<<<<<< HEAD
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
@@ -27,5 +26,3 @@ norecursedirs = [
     "__pycache__",
     ".git",
 ]
-=======
->>>>>>> 29a6fbd (FIX- updated the pytest and uvlock)
