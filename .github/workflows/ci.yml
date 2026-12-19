@@ -41,9 +41,25 @@ jobs:
           ))
           PY
 
+ 
   validate:
     name: validate
     runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: test_user
+          POSTGRES_PASSWORD: test_password
+          POSTGRES_DB: test_database
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U test_user -d test_database"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
 
     steps:
       - name: Checkout repository
@@ -69,4 +85,6 @@ jobs:
         run: uv sync --locked
 
       - name: Run tests
+        env:
+          DATABASE_URL: postgresql+psycopg://test_user:test_password@localhost:5432/test_database
         run: uv run pytest -v
