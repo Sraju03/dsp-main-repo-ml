@@ -1,14 +1,25 @@
 
 from datetime import datetime
+from typing import Union
 
 from pydantic import BaseModel, ConfigDict, Field
 
 
 class PredictionRequest(BaseModel):
-    features: dict[str, float] = Field(
+    features: dict[str, Union[float, str]] = Field(
         ...,
-        description="Numerical input features for regression prediction",
-        examples=[{"area": 80, "bedrooms": 2, "bathrooms": 1}],
+        description="Property features including prediction type and numerical inputs",
+        examples=[
+            {
+                "prediction_type": "sale",
+                "area": 80.0,
+                "bedrooms": 2,
+                "bathrooms": 1,
+                "property_age": 10,
+                "floor": 2,
+                "location_code": 1,
+            }
+        ],
     )
 
 
